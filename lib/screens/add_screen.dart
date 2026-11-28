@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../models/transaction.dart';
 import '../utils/category_style.dart';
+import '../utils/app_colors.dart';
 
 class AddScreen extends StatefulWidget {
   final Transaction? existing;
@@ -77,7 +78,7 @@ class _AddScreenState extends State<AddScreen> {
       labelText: label,
       prefixIcon: Icon(icon),
       filled: true,
-      fillColor: Colors.white,
+      fillColor: appCard(context),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide.none,
@@ -92,7 +93,7 @@ class _AddScreenState extends State<AddScreen> {
     final isEditing = widget.existing != null;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6F8),
+      backgroundColor: appBackground(context),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         scrolledUnderElevation: 0,
@@ -212,7 +213,7 @@ class _AddScreenState extends State<AddScreen> {
                     decoration: BoxDecoration(
                       color: selected
                           ? color.withValues(alpha: 0.15)
-                          : Colors.white,
+                          :appCard(context),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: selected ? color : Colors.transparent,
@@ -241,7 +242,7 @@ class _AddScreenState extends State<AddScreen> {
 
             // Date
             Material(
-              color: Colors.white,
+              color: appCard(context),
               borderRadius: BorderRadius.circular(16),
               child: InkWell(
                 borderRadius: BorderRadius.circular(16),

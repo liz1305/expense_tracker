@@ -5,6 +5,7 @@ import 'screens/add_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'services/storage_service.dart';
 import 'utils/category_style.dart';
+import 'utils/app_colors.dart';
 
 void main() => runApp(const MyApp());
 
@@ -17,6 +18,11 @@ class MyApp extends StatelessWidget {
       title: 'Expense Tracker',
       locale: const Locale('en', 'US'),
       theme: ThemeData(colorSchemeSeed: Colors.teal),
+      darkTheme: ThemeData(
+        colorSchemeSeed: Colors.teal,
+        brightness: Brightness.dark,
+      ),
+      themeMode: ThemeMode.system,
       home: const HomeScreen(),
     );
   }
@@ -135,7 +141,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF4F6F8),
+      backgroundColor: appBackground(context),
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         scrolledUnderElevation: 0,
@@ -246,7 +252,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           direction: DismissDirection.endToStart,
                           background: Container(
                             decoration: BoxDecoration(
-                              color: Colors.red,
+                              color: appCard(context),
                               borderRadius: BorderRadius.circular(16),
                             ),
                             alignment: Alignment.centerRight,
@@ -258,7 +264,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           onDismissed: (_) => _deleteTransaction(t),
                           child: Material(
-                            color: Colors.white,
+                            color: appCard(context),
                             borderRadius: BorderRadius.circular(16),
                             child: InkWell(
                               borderRadius: BorderRadius.circular(16),
@@ -396,7 +402,7 @@ class _BudgetCard extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: Material(
-        color: Colors.white,
+        color: appCard(context),
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
@@ -424,7 +430,7 @@ class _BudgetCard extends StatelessWidget {
                         value: ratio.clamp(0.0, 1.0).toDouble(),
                         minHeight: 10,
                         color: color,
-                        backgroundColor: Colors.grey[200],
+                        backgroundColor: Colors.grey.withValues(alpha: 0.3),
                       ),
                       const SizedBox(height: 8),
                       Text(
