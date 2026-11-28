@@ -20,4 +20,16 @@ class StorageService {
     final raw = jsonEncode(transactions.map((t) => t.toMap()).toList());
     await prefs.setString(_key, raw);
   }
+
+    static const _budgetKey = 'monthly_budget';
+
+  Future<double> loadBudget() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getDouble(_budgetKey) ?? 0;
+  }
+
+  Future<void> saveBudget(double value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble(_budgetKey, value);
+  }
 }

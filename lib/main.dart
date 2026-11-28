@@ -32,6 +32,7 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final _storage = StorageService();
   List<Transaction> transactions = [];
+  double budget = 0;
 
   @override
   void initState() {
@@ -41,8 +42,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<void> _loadData() async {
     final loaded = await _storage.load();
+    final savedBudget = await _storage.loadBudget();
     if (!mounted) return;
-    setState(() => transactions = loaded);
+    setState(() {
+      transactions = loaded;
+      budget = savedBudget;
+    });
   }
 
   Future<void> _openAddScreen() async {
@@ -56,7 +61,6 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  // This one was missing in your file.
   Future<void> _deleteTransaction(Transaction t) async {
     setState(() => transactions.remove(t));
     await _storage.save(transactions);
@@ -74,6 +78,42 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  Future<void> _setBudget() async {
+    final controller = TextEditingController(
+      text: budget > 0 ? budget.toString() : '',
+    );
+    final result = await showDialog<double>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Monthly budget'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: const InputDecoration(
+            prefixText: '\$ ',
+            hintText: '0.00',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () =>
+                Navigator.pop(ctx, double.tryParse(controller.text) ?? 0),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    if (result != null && mounted) {
+      setState(() => budget = result);
+      await _storage.saveBudget(result);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     double income = 0;
@@ -86,6 +126,13 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     }
     final balance = income - expense;
+    final now = DateTime.now();
+    double monthExpense = 0;
+    for (final t in transactions) {
+      if (t.isExpense && t.date.year == now.year && t.date.month == now.month) {
+        monthExpense += t.amount;
+      }
+    }
 
     return Scaffold(
       backgroundColor: const Color(0xFFF4F6F8),
@@ -166,6 +213,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
             ),
           ),
+
+          _BudgetCard(budget: budget, spent: monthExpense, onTap: _setBudget),
           // Section title
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 16),
@@ -320,6 +369,84 @@ class _MiniStat extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _BudgetCard extends StatelessWidget {
+  final double budget;
+  final double spent;
+  final VoidCallback onTap;
+  const _BudgetCard({
+    required this.budget,
+    required this.spent,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final hasBudget = budget > 0;
+    final ratio = hasBudget ? spent / budget : 0.0;
+    final over = hasBudget && spent > budget;
+    final color = over
+        ? Colors.red
+        : (ratio >= 0.8 ? Colors.orange : Colors.teal);
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      child: Material(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: hasBudget
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Monthly budget',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          Text(
+                            '\$${spent.toStringAsFixed(2)} / \$${budget.toStringAsFixed(2)}',
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      LinearProgressIndicator(
+                        value: ratio.clamp(0.0, 1.0).toDouble(),
+                        minHeight: 10,
+                        color: color,
+                        backgroundColor: Colors.grey[200],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        over
+                            ? 'Over budget by \$${(spent - budget).toStringAsFixed(2)}'
+                            : '\$${(budget - spent).toStringAsFixed(2)} left this month',
+                        style: TextStyle(
+                          color: color,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  )
+                : const Row(
+                    children: [
+                      Icon(Icons.savings),
+                      SizedBox(width: 12),
+                      Text('Tap to set a monthly budget'),
+                    ],
+                  ),
+          ),
+        ),
       ),
     );
   }
