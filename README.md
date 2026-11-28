@@ -1,17 +1,44 @@
-# expense_tracker
+# Expense Tracker
 
-A new Flutter project.
+A simple Flutter app to record income and spending, see your balance, and understand where your money goes.
 
-## Getting Started
+## Features
+- Add, edit and delete transactions (title, amount, category, date)
+- Form validation (title required, amount above 0)
+- Balance, total income and total expenses
+- Data saved on the phone, so it stays after closing the app
+- Dashboard with a donut chart and bars by category
 
-This project is a starting point for a Flutter application.
+## Screenshots
+| Home | Add | Dashboard |
+|---|---|---|
+| ![Home](screenshots/home.png) | ![Add](screenshots/add.png) | ![Dashboard](screenshots/dashboard.png) |
 
-A few resources to get you started if this is your first Flutter project:
+## Built with
+- Flutter and Dart
+- `setState` for screen updates
+- `shared_preferences` for local storage
+- `fl_chart` for the donut chart
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Project structure
+```
+lib/
+  models/      Transaction
+  screens/     Home, Add, Dashboard
+  services/    StorageService (save and load)
+  utils/       category icons, colors, dates
+  main.dart
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## How to run
+1. Install [Flutter](https://docs.flutter.dev/get-started/install)
+2. Clone this repo
+3. Run `flutter pub get`
+4. Connect an Android phone or start an emulator, then run `flutter run`
+
+## What I'd add next
+- Monthly filter and budget limit
+- Dark mode
+
+## Author
+Morn Sokunlyza
