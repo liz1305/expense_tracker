@@ -6,6 +6,7 @@ import 'screens/dashboard_screen.dart';
 import 'services/storage_service.dart';
 import 'utils/category_style.dart';
 import 'utils/app_colors.dart';
+import 'screens/about_screen.dart';
 
 void main() => runApp(const MyApp());
 
@@ -157,6 +158,13 @@ class _HomeScreenState extends State<HomeScreen> {
               MaterialPageRoute(
                 builder: (_) => DashboardScreen(transactions: transactions),
               ),
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const AboutScreen()),
             ),
           ),
         ],

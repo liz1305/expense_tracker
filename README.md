@@ -12,7 +12,7 @@ A simple Flutter app to record income and spending, see your balance, and unders
 ## Screenshots
 | Home | Add | Dashboard |
 |---|---|---|
-| ![Home](lib/screenshots/home.png.jpg) | ![Add](lib/screenshots/add.png.jpg) | ![Dashboard](lib/screenshots/dashboard.png.jpg) |
+| ![Home](lib/screenshots/home.jpg) | ![Add](lib/screenshots/add.jpg) | ![Dashboard](lib/screenshots/dashboard.jpg) | ![About](lib/screenshots/about.jpg)
 
 ## Built with
 - Flutter and Dart
